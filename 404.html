@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page moved | LSU Student Chapter of ASLA</title>
+<!-- Old Wix links (like /calendar) land here; send visitors to the matching page on the new site. -->
+<script>
+  var p = location.pathname.toLowerCase();
+  var map = { calendar: "#/calendar", events: "#/calendar", students: "#/students", work: "#/work" };
+  var hit = Object.keys(map).find(function (k) { return p.indexOf(k) !== -1; });
+  location.replace("/" + (hit ? map[hit] : ""));
+</script>
+<meta http-equiv="refresh" content="0; url=/">
+</head><body style="font-family:sans-serif;padding:24px">This page has moved. <a href="/">Go to the home page</a>.</body></html>
