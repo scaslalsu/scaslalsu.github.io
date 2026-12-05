@@ -3,7 +3,10 @@ The Student Chapter of the American Society of Landscape Architects at Louisiana
 
 Website: https://scaslalsu.github.io
 
-Find us
+Find us 
+
 Email: scaslalsu@gmail.com
+
 Instagram: https://www.instagram.com/asla_lsu/
+
 Facebook: https://www.facebook.com/LSUASLA
