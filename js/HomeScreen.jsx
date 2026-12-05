@@ -6,7 +6,6 @@ const HERO_IMGS = [
   "images/r1.jpg",
   "images/r2.jpg",
   "images/r3.jpg",
-  "images/r4.jpg",
 ];
 
 const SLIDES = [
@@ -49,12 +48,10 @@ function Hero() {
         <img key={src} src={src} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: n === i ? 1 : 0, transition: "opacity 900ms ease-out" }} />
       ))}
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to bottom, rgba(30,36,27,0.45), rgba(30,36,27,0.15) 40%, rgba(30,36,27,0.6))" }}></div>
-      <button type="button" aria-label="Previous image" onClick={() => step(-1)} onMouseEnter={() => setHover("left")} onMouseLeave={() => setHover(null)} style={navZone("left")}>‹</button>
-      <button type="button" aria-label="Next image" onClick={() => step(1)} onMouseEnter={() => setHover("right")} onMouseLeave={() => setHover(null)} style={navZone("right")}>›</button>
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", display: "grid", gridTemplateRows: "auto 1fr auto", maxWidth: "var(--page-max)", margin: "0 auto", padding: "var(--space-6) var(--space-5)" }}>
         <div></div>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "var(--space-6)", paddingTop: "var(--space-4)" }}>
-          <h1 style={{ fontSize: "var(--text-3xl)", fontWeight: 700, lineHeight: "var(--text-3xl-lh)", letterSpacing: "var(--text-3xl-ls)" }}>ASLA<br />LSU Student Chapter</h1>
+          <h1 style={{ fontSize: "var(--text-3xl)", fontWeight: 700, lineHeight: "var(--text-3xl-lh)", letterSpacing: "var(--text-3xl-ls)" }}>Student Chapter<br />of ASLA at LSU</h1>
           <div style={{ fontSize: "var(--text-xs)", fontWeight: 700, letterSpacing: "var(--text-xs-ls)", textTransform: "uppercase", color: "var(--text-quiet)" }}></div>
         </div>
         <div style={{ fontSize: "var(--text-xs)", fontWeight: 500, letterSpacing: "var(--text-xs-ls)", textTransform: "uppercase", color: "var(--text-secondary)", maxWidth: "62ch" }}>American Society of Landscape Architects - Louisiana State University</div>
@@ -85,6 +82,35 @@ function Slideshow() {
   );
 }
 
+// Merch callout: shows while the tee sale in data/config.js (window.MERCH) is open.
+function MerchCallout() {
+  const m = window.MERCH;
+  if (!m || !m.show) return null;
+  const now = Date.now();
+  if (now >= Date.parse(m.close)) return null;
+  const go = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const about = [...document.querySelectorAll("header a, nav a")].find((a) => a.textContent.trim() === "About");
+    if (about) about.click();
+    setTimeout(() => { const el = document.getElementById("max-conrad-tee"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 90, behavior: "smooth" }); }, 300);
+  };
+  const soon = now < Date.parse(m.open);
+  return (
+    <div style={{ padding: "0 var(--space-5)" }}>
+      <a href="#" onClick={go} style={{ maxWidth: "var(--page-max)", margin: "0 auto", display: "grid", gridTemplateColumns: "clamp(64px, 18vw, 120px) minmax(0,1fr) auto", gap: "var(--space-5)", alignItems: "center", padding: "var(--space-4)", border: "var(--rule-thick) solid var(--line-rule)", background: "var(--surface-raised)", textDecoration: "none", color: "var(--text-primary)" }}>
+        <img src={m.photo} alt="" style={{ width: "100%", aspectRatio: "1 / 1", objectFit: "cover", display: "block" }} />
+        <div>
+          <Eyebrow>Merch</Eyebrow>
+          <div style={{ fontSize: "var(--text-lg)", fontWeight: 700, marginTop: "var(--space-1)" }}>{m.name} · ${m.price}, shipping included</div>
+          <div style={{ fontSize: "var(--text-base)", color: "var(--text-secondary)", marginTop: "var(--space-1)" }}>{soon ? "Orders open December 5." : "Orders open today only. Green or black ink."}</div>
+        </div>
+        <span style={{ fontSize: "var(--text-base)", fontWeight: 700, whiteSpace: "nowrap" }}>Order →</span>
+      </a>
+    </div>
+  );
+}
+
 function HomeScreen() {
   return (
     <main id="content">
@@ -99,6 +125,7 @@ function HomeScreen() {
           <Slideshow />
         </div>
       </div>
+      <MerchCallout />
       <div className="band-purple" style={{ borderTop: "var(--rule-thick) solid var(--line-rule)", padding: "var(--space-7) var(--space-5) var(--space-6)", marginTop: "var(--space-7)" }}>
         <div style={{ maxWidth: "var(--page-max)", margin: "0 auto" }}>
           <SectionHead label="Upcoming Events" action="Full Calendar →" actionHref="#/calendar" />

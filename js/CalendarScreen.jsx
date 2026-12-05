@@ -15,7 +15,7 @@ function CalendarScreen() {
       <div className="band-purple" style={{ padding: "0 var(--space-5) var(--space-6)", borderBottom: "var(--rule-thick) solid var(--line-rule)" }}>
         <div style={{ maxWidth: "var(--page-max)", margin: "0 auto" }}>
           <PageHead title="Calendar" />
-          <FilterRow items={["All", "Meeting", "Workshop", "Talk", "Chapter", "Volunteer", "Deadline", ...(window.SHOW_LSU_DATES ? ["LSU"] : [])]} active={filter} onChange={setFilter} />
+          <p style={{ fontSize: "var(--text-md)", maxWidth: "62ch", marginTop: "var(--space-3)" }}>Chapter meetings, workshops, field trips and volunteer days. Most events are on Wednesday afternoons, every other week.</p>
         </div>
       </div>
       <div style={{ maxWidth: "var(--page-max)", margin: "0 auto", padding: "var(--space-7) var(--space-5) 0" }}>

@@ -28,12 +28,31 @@ window.EVENTS_SHEET_CSV_URL = "";
 // SHOW_LSU_DATES
 //   true  = show LSU academic calendar dates (holidays, finals, drop dates) on the Calendar page.
 //   The dates live in data/lsuCalendar.js; update them each summer.
-window.SHOW_LSU_DATES = true;
+window.SHOW_LSU_DATES = false;
 
 // MERCH_URL
-//   Link to the chapter's own merch store (must be a chapter-owned store, not another organization or the college).
-//   Leave it as "" to hide the Merch section on the About page.
+//   Optional link to an outside merch store (must be chapter-owned). Leave "" to use the
+//   order form built into the About page (MERCH below).
 window.MERCH_URL = "";
+
+// MERCH
+//   The tee order form on the About page. Orders are emailed to the chapter and paid on PayPal.
+//   open / close: the sale window (Central time). Outside it the form is hidden.
+//   soldOut: put a size in the list once it sells out, e.g. ["2XL"], and it can't be picked.
+//   To turn the section off completely, set show to false.
+window.MERCH = {
+  show: true,
+  name: "LSU ASLA Tee",
+  price: 20,
+  open: "2026-12-05T00:00:00-06:00",
+  close: "2026-12-06T00:00:00-06:00",
+  sizes: ["S", "M", "L", "XL", "2XL"],
+  soldOut: [],
+  colors: ["Green", "Black"],
+  paypal: "https://www.paypal.com/paypalme/LSUASLA",
+  email: "scaslalsu@gmail.com",
+  photo: "images/merch-tee.png"
+};
 
 // SHOW_INTRO
 //   true  = play the logo animation the first time someone opens the home page (once per visit).

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><script>window.__resources = {"r11": "images/r11.jpg", "r8": "images/r8.jpg", "r6": "images/r6.jpg", "r7": "images/r7.jpg", "r10": "images/r10.jpg", "r1": "images/r1.jpg", "r3": "images/r3.jpg", "r2": "images/r2.jpg", "r4": "images/r4.jpg", "r5": "images/r5.jpg", "r0": "images/r0.jpg", "r12": "images/r12.png"};</script><meta charset="utf-8"><title>LSU Student Chapter of ASLA | Landscape Architecture</title><link rel="icon" type="image/svg+xml" href="images/logo/asla-icon-green.svg"><meta name="description" content="The LSU Student Chapter of the American Society of Landscape Architects: meetings, workshops, talks, volunteer days, and student work.">
+<html><head><script>window.__resources = {"r11": "images/r11.jpg", "r8": "images/r8.jpg", "r6": "images/r6.jpg", "r7": "images/r7.jpg", "r10": "images/r10.jpg", "r1": "images/r1.jpg", "r3": "images/r3.jpg", "r2": "images/r2.jpg", "r4": "images/r4.jpg", "r5": "images/r5.jpg", "r0": "images/r0.jpg", "r12": "images/r12.png"};</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LSU Student Chapter of ASLA | Landscape Architecture</title><link rel="icon" type="image/svg+xml" href="images/logo/asla-icon-green.svg"><meta name="description" content="The LSU Student Chapter of the American Society of Landscape Architects: meetings, workshops, talks, volunteer days, and student work.">
 
 
 
@@ -551,6 +551,18 @@ button{font:inherit;color:inherit}
   header, header *, footer, footer * { flex-wrap: wrap !important; }
   header nav, footer nav, .content > nav { row-gap: var(--space-2) !important; column-gap: var(--space-2) !important; }
   .content > nav { padding: var(--space-4) !important; }
+  /* Phones: stack two-column layouts, shrink big type, tighten side padding. */
+  html, body { overflow-x: hidden; }
+  main div[style*="minmax(0px"] { grid-template-columns: minmax(0,1fr) !important; gap: var(--space-5) !important; }
+  main div[style*="88px 1fr 160px"] { grid-template-columns: 56px minmax(0,1fr) auto !important; gap: var(--space-3) !important; }
+  main section div[style*="repeat(auto-fill"] { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  :root { --text-3xl: 36px; --text-2xl: 30px; --text-xl: 22px; --space-7: 32px; --space-5: 16px; }
+  main h1 { overflow-wrap: anywhere; }
+  main div[style*="repeat(7"] > div { min-width: 0; overflow: hidden; }
+  main div[style*="repeat(7"] > div * { font-size: 10px !important; letter-spacing: 0 !important; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  main > div { padding-left: var(--space-4) !important; padding-right: var(--space-4) !important; }
+  table, main table { display: block; overflow-x: auto; }
+  img { max-width: 100%; height: auto; }
 }
 </style>
 <style>
@@ -595,7 +607,7 @@ function Site(){
   const route=(e)=>{const a=e.target.closest("a");if(!a)return;const t=a.textContent.trim();
     if(PAGES.includes(t)){e.preventDefault();setPage(t)}
     else if(t.indexOf("Full Calendar")===0){e.preventDefault();setPage("Calendar")}
-    else if(t==="LSU - ASLA Student Chapter"||a.getAttribute("href")==="#"&&a.querySelector("div")){e.preventDefault();setPage("Home")}};
+    else if(t==="Student Chapter of ASLA at LSU"||a.getAttribute("href")==="#"&&a.querySelector("div")){e.preventDefault();setPage("Home")}};
   return (<div className="site" onClick={route} data-screen-label={page}>
     <IntroSplash />
     <ContourField show={t.contours} opacity={t.contourOpacity} spacing={t.contourSpacing} amplitude={t.contourAmplitude} weight={t.contourWeight} color={t.contourColor} />
@@ -604,10 +616,10 @@ function Site(){
       {NAV.map((p,i)=>(<React.Fragment key={p}>{i>0&&<span style={{color:"#A794BF"}}>·</span>}<a href="#" style={{fontSize:"var(--text-xs)",fontWeight:700,letterSpacing:"var(--text-xs-ls)",textTransform:"uppercase",color:"#F7F9F3",textDecoration:p===page?"underline":"none",textUnderlineOffset:"3px"}}>{p}</a></React.Fragment>))}
     </nav>}
     <div style={page==="Home"?{position:"fixed",top:0,left:0,right:0,zIndex:10,background:"var(--color-bg)",visibility:past?"visible":"hidden",opacity:past?1:0,transition:"opacity 120ms ease-out"}:{position:"sticky",top:0,zIndex:10,background:"var(--color-bg)"}}>
-      <SiteHeader title="LSU - ASLA Student Chapter" subtitle="American Society of Landscape Architects - Louisiana State University" nav={PAGES.map(p=>({label:p,href:"#",onClick:()=>setPage(p)}))} active={page} href="#" skipLink={false} />
+      <SiteHeader title="Student Chapter of ASLA at LSU" subtitle="American Society of Landscape Architects - Louisiana State University" nav={PAGES.map(p=>({label:p,href:"#",onClick:()=>setPage(p)}))} active={page} href="#" skipLink={false} />
     </div>
     <Screen />
-    <SiteFooter org="LSU - ASLA Student Chapter" address="Louisiana State University" copyright="© 2026 LSU - ASLA Student Chapter" links={PAGES.map(p=>({label:p,href:"#"}))} />
+    <SiteFooter org="Student Chapter of ASLA at LSU" address="Louisiana State University" copyright="© 2026 Student Chapter of ASLA at LSU" links={PAGES.map(p=>({label:p,href:"#"}))} />
     </div>
     <TweaksPanel>
       <TweakSection label="Contour background" />
