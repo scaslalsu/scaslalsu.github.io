@@ -1,4 +1,4 @@
-#The Website for the Student Chapter of ASLA at LSU
+# The Website for the Student Chapter of ASLA at LSU
 The Student Chapter of the American Society of Landscape Architects at Louisiana State University
 
 Website: https://scaslalsu.github.io
