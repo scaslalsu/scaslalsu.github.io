@@ -45,7 +45,7 @@ window.MERCH = {
   name: "LSU ASLA Tee",
   price: 20,
   open: "2026-12-05T00:00:00-06:00",
-  close: "2026-12-06T00:00:00-06:00",
+  close: "2026-12-09T00:00:00-06:00",
   sizes: ["S", "M", "L", "XL", "2XL"],
   soldOut: [],
   colors: ["Green", "Black"],
